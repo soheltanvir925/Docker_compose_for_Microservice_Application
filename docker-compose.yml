@@ -6,19 +6,19 @@ services:
     container_name: postgres_db
     environment:
       POSTGRES_DB: mydb
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: password
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
     volumes:
-      - postgres_data :/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
     networks:
       - app-network
-    
+
   redis:
     image: redis:7
     container_name: redis_cache
     networks:
       - app-network
-  
+
   backend:
     build: ./backend/myproject
     container_name: django_backend
@@ -26,22 +26,21 @@ services:
       - db
       - redis
     environment:
-      # Django Superuser credentials
+      # Django superuser
       DJANGO_SUPERUSER_USERNAME: admin
-      DJANGO_SUPERUSER_PASSWORD: adminpass
       DJANGO_SUPERUSER_EMAIL: admin@example.com
+      DJANGO_SUPERUSER_PASSWORD: adminpass
 
-      # PostgreSQL 
-      POSTGRES_DB: mydb
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: password
-      POSTGRES_HOST: db
+      # PostgreSQL
+      DB_NAME: mydb
+      DB_USER: myuser
+      DB_PASSWORD: mypassword
+      DB_HOST: db
 
       # Redis
       REDIS_HOST: redis
-
     ports:
-      - "8000:8000"
+      - "8080:8000"
     networks:
       - app-network
 
@@ -62,4 +61,3 @@ networks:
 
 volumes:
   postgres_data:
-
